@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "python": "3.11.9",
+    "embedder": "hashing",
+    "seed": 5,
+    "n_dialogues": 240,
+    "distances": [
+      1,
+      3,
+      6,
+      12,
+      24,
+      48
+    ],
+    "settings": {
+      "sliding_window": "last 12 messages (6 turns)",
+      "summary_buffer": "last 6 messages + extractive summary <= 60 tokens",
+      "vector_recall": "top-3 similar user turns + last 4 messages"
+    },
+    "recall_definition": "the fact's value string appears in the prompt context sent with the question"
+  },
+  "rows": [
+    {
+      "strategy": "full_history",
+      "distance": 1,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 28.1,
+      "mean_prompt_tokens_per_turn": 6.75
+    },
+    {
+      "strategy": "full_history",
+      "distance": 3,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 73.575,
+      "mean_prompt_tokens_per_turn": 29.641666666666666
+    },
+    {
+      "strategy": "full_history",
+      "distance": 6,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 142.575,
+      "mean_prompt_tokens_per_turn": 63.7875
+    },
+    {
+      "strategy": "full_history",
+      "distance": 12,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 280.775,
+      "mean_prompt_tokens_per_turn": 133.13125
+    },
+    {
+      "strategy": "full_history",
+      "distance": 24,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 554.35,
+      "mean_prompt_tokens_per_turn": 270.59791666666666
+    },
+    {
+      "strategy": "full_history",
+      "distance": 48,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 1102.575,
+      "mean_prompt_tokens_per_turn": 543.8338541666667
+    },
+    {
+      "strategy": "sliding_window",
+      "distance": 1,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 28.1,
+      "mean_prompt_tokens_per_turn": 6.75
+    },
+    {
+      "strategy": "sliding_window",
+      "distance": 3,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 73.575,
+      "mean_prompt_tokens_per_turn": 29.641666666666666
+    },
+    {
+      "strategy": "sliding_window",
+      "distance": 6,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 142.575,
+      "mean_prompt_tokens_per_turn": 63.7875
+    },
+    {
+      "strategy": "sliding_window",
+      "distance": 12,
+      "n": 40,
+      "recall": 0.0,
+      "prompt_tokens_at_question": 144.175,
+      "mean_prompt_tokens_per_turn": 104.84583333333333
+    },
+    {
+      "strategy": "sliding_window",
+      "distance": 24,
+      "n": 40,
+      "recall": 0.0,
+      "prompt_tokens_at_question": 142.75,
+      "mean_prompt_tokens_per_turn": 125.01875
+    },
+    {
+      "strategy": "sliding_window",
+      "distance": 48,
+      "n": 40,
+      "recall": 0.0,
+      "prompt_tokens_at_question": 143.875,
+      "mean_prompt_tokens_per_turn": 134.8375
+    },
+    {
+      "strategy": "summary_buffer",
+      "distance": 1,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 28.1,
+      "mean_prompt_tokens_per_turn": 6.75
+    },
+    {
+      "strategy": "summary_buffer",
+      "distance": 3,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 73.575,
+      "mean_prompt_tokens_per_turn": 29.641666666666666
+    },
+    {
+      "strategy": "summary_buffer",
+      "distance": 6,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 94.275,
+      "mean_prompt_tokens_per_turn": 57.2625
+    },
+    {
+      "strategy": "summary_buffer",
+      "distance": 12,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 112.375,
+      "mean_prompt_tokens_per_turn": 79.91458333333334
+    },
+    {
+      "strategy": "summary_buffer",
+      "distance": 24,
+      "n": 40,
+      "recall": 0.625,
+      "prompt_tokens_at_question": 136.825,
+      "mean_prompt_tokens_per_turn": 106.52604166666667
+    },
+    {
+      "strategy": "summary_buffer",
+      "distance": 48,
+      "n": 40,
+      "recall": 0.525,
+      "prompt_tokens_at_question": 137.975,
+      "mean_prompt_tokens_per_turn": 123.2859375
+    },
+    {
+      "strategy": "vector_recall",
+      "distance": 1,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 28.1,
+      "mean_prompt_tokens_per_turn": 6.75
+    },
+    {
+      "strategy": "vector_recall",
+      "distance": 3,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 64.575,
+      "mean_prompt_tokens_per_turn": 29.641666666666666
+    },
+    {
+      "strategy": "vector_recall",
+      "distance": 6,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 84.85,
+      "mean_prompt_tokens_per_turn": 52.7875
+    },
+    {
+      "strategy": "vector_recall",
+      "distance": 12,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 85.0,
+      "mean_prompt_tokens_per_turn": 70.43541666666667
+    },
+    {
+      "strategy": "vector_recall",
+      "distance": 24,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 83.425,
+      "mean_prompt_tokens_per_turn": 78.81666666666666
+    },
+    {
+      "strategy": "vector_recall",
+      "distance": 48,
+      "n": 40,
+      "recall": 1.0,
+      "prompt_tokens_at_question": 83.125,
+      "mean_prompt_tokens_per_turn": 82.85104166666666
+    }
+  ]
+}

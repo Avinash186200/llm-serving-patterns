@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "python": "3.11.9",
+    "seed": 3,
+    "setup": {
+      "n_requests": 2000,
+      "gap_between_requests_s": 0.2,
+      "primary": {
+        "base_latency_s": 0.5,
+        "jitter_s": 0.3,
+        "error_rate": 0.1,
+        "spike_rate": 0.05,
+        "spike_s": 8.0,
+        "outages": [
+          [
+            400.0,
+            520.0
+          ]
+        ]
+      },
+      "fallback": {
+        "base_latency_s": 0.9,
+        "jitter_s": 0.3,
+        "error_rate": 0.02,
+        "spike_rate": 0.01,
+        "spike_s": 8.0
+      },
+      "rate_limit": {
+        "rate_per_s": 5.0,
+        "capacity": 10
+      },
+      "breaker": {
+        "failure_threshold": 5,
+        "reset_after_s": 5.0
+      }
+    },
+    "policies": {
+      "no_retry": {
+        "timeout_s": 2.0,
+        "max_attempts": 1,
+        "backoff_base_s": 0.2,
+        "backoff_cap_s": 4.0,
+        "use_breaker": false,
+        "use_fallback": false
+      },
+      "retry": {
+        "timeout_s": 2.0,
+        "max_attempts": 4,
+        "backoff_base_s": 0.2,
+        "backoff_cap_s": 4.0,
+        "use_breaker": false,
+        "use_fallback": false
+      },
+      "retry_breaker_fallback": {
+        "timeout_s": 2.0,
+        "max_attempts": 4,
+        "backoff_base_s": 0.2,
+        "backoff_cap_s": 4.0,
+        "use_breaker": true,
+        "use_fallback": true
+      },
+      "no_retry_no_timeout": {
+        "timeout_s": null,
+        "max_attempts": 1,
+        "backoff_base_s": 0.2,
+        "backoff_cap_s": 4.0,
+        "use_breaker": false,
+        "use_fallback": false
+      }
+    },
+    "note": "Simulated clock; every number is deterministic."
+  },
+  "rows": [
+    {
+      "strategy": "no_retry",
+      "success_rate": 0.653,
+      "latency_s_p50": 0.5877669744530181,
+      "latency_s_p95": 0.7924403663022979,
+      "latency_s_p99": 2.0,
+      "success_latency_s_p95": 0.7820402425617683,
+      "calls_per_request": 1.0,
+      "primary_calls": 2000,
+      "fallback_calls": 0,
+      "served_by_fallback": 0.0,
+      "breaker_opened": 0,
+      "rate_limit_wait_s_total": 0.0,
+      "sim_duration_s": 1421.3105645226033
+    },
+    {
+      "strategy": "retry",
+      "success_rate": 0.944,
+      "latency_s_p50": 0.669437584537036,
+      "latency_s_p95": 1.4041853183620805,
+      "latency_s_p99": 2.9319367053553824,
+      "success_latency_s_p95": 2.268521030660366,
+      "calls_per_request": 1.322,
+      "primary_calls": 2644,
+      "fallback_calls": 0,
+      "served_by_fallback": 0.0,
+      "breaker_opened": 0,
+      "rate_limit_wait_s_total": 0.0,
+      "sim_duration_s": 1972.856593439361
+    },
+    {
+      "strategy": "retry_breaker_fallback",
+      "success_rate": 0.999,
+      "latency_s_p50": 0.6723883149300036,
+      "latency_s_p95": 1.2964352416519855,
+      "latency_s_p99": 2.9028506044643074,
+      "success_latency_s_p95": 1.2973363073162676,
+      "calls_per_request": 1.1685,
+      "primary_calls": 2240,
+      "fallback_calls": 97,
+      "served_by_fallback": 0.0475,
+      "breaker_opened": 21,
+      "rate_limit_wait_s_total": 0.0,
+      "sim_duration_s": 1979.4519993359288
+    },
+    {
+      "strategy": "no_retry_no_timeout",
+      "success_rate": 0.695,
+      "latency_s_p50": 0.5927809769764281,
+      "latency_s_p95": 0.7930738631723798,
+      "latency_s_p99": 8.0,
+      "success_latency_s_p95": 7.999999999999988,
+      "calls_per_request": 1.0,
+      "primary_calls": 2000,
+      "fallback_calls": 0,
+      "served_by_fallback": 0.0,
+      "breaker_opened": 0,
+      "rate_limit_wait_s_total": 0.0,
+      "sim_duration_s": 1855.2008952176661
+    }
+  ]
+}

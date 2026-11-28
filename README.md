@@ -6,6 +6,12 @@
 
 I built four patterns that sit between an application and an LLM: a semantic cache, a model router, conversation memory, and a resilience layer. Each one has a benchmark that produces real numbers, saved as JSON in `results/`. Every number in this README comes from those files, and one command rebuilds them.
 
+## Watch
+
+- Video walkthrough: [AI Agent Interview Questions (2026): Memory, Caching, Routing + 7 More, With Answers](https://youtu.be/_rVcMiSIjro)
+- Video walkthrough: [LLM Retries, Failover and Circuit Breakers Explained](https://youtu.be/6-v_9HkONxM)
+- Video walkthrough: [LLM Cost, Scaling to 1,000 Users and Safe Deploys](https://youtu.be/zrMGTiSirqA)
+
 ## What this is
 
 A small Python package, `servepat`, with:
